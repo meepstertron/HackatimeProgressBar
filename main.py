@@ -2,6 +2,12 @@ import sys
 
 import requests
 
+import  signal
+
+from config import Config
+
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+
 from PyQt6.QtCore import Qt, QPropertyAnimation, QPoint, QEasingCurve, QTimer
 from PyQt6.QtWebEngineWidgets import QWebEngineView
 from PyQt6.QtWidgets import QApplication, QMainWindow, QProgressBar, QLabel, QGraphicsOpacityEffect, QVBoxLayout, \
@@ -65,19 +71,25 @@ window.setFixedSize(300, 75)
 container = QWidget()
 
 
+cfg = Config()
+
+percentage = 0
+user_id = cfg.get("username")
+token = cfg.get("hackatime_token")
+goal = cfg.get("daily_goal") # In hours/DAY
 
 
-percentage = 50
-user_id = "jan"
-token = "fb5c2092-76f7-4691-8a28-cc88bebbe8e4"
-goal = "5" # In hours
+
 
 text1 = QLabel(window)
 text1.setText(f"{percentage}%")
 
 text2 = QLabel(window)
-text2.setText("35.2/75h")
-text2.pos = ()
+text2.setText(f"Loading/{goal}h")
+
+
+text3 = QLabel(window)
+text3.setText("Campfire Flagship")
 
 progress = QProgressBar()
 
@@ -97,15 +109,16 @@ layout.setContentsMargins(0, 0, 0, 0)
 layout.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom)
 
 
-
+layout.addWidget(text3)
 layout.addWidget(progress)
 layout.addLayout(label_layout)
 
 
 
 def fetch_data():
+    global percentage
     print("yes very important data")
-    spawn_floating_text(window, "+0.45%", QPoint(50, 30))
+
 
     headers = {
         "Authorization": f"Bearer {token}",
@@ -116,6 +129,19 @@ def fetch_data():
     print(r.json())
 
     data = r.json()["data"]
+
+    hours_today = (data["grand_total"]["total_seconds"] / 60) / 60
+
+    percentage1 = hours_today / (goal / 100)
+
+    text1.setText(f"{round(percentage1)}%")
+
+    text2.setText(f"{round(hours_today, 2)}/{goal}h")
+
+    progress.setValue(round(percentage1))
+
+    spawn_floating_text(window, f"+{round(percentage1-percentage, 3)}%", QPoint(50, 30))
+    percentage = round(percentage1, 2)
 
 
 
@@ -129,9 +155,10 @@ window.setCentralWidget(container)
 #put it above taskbar
 screen = app.primaryScreen()
 rect = screen.availableGeometry()
-x = rect.right() - window.width() - 10
-y  = rect.bottom() - window.height() - 10
+x = rect.right() - window.width() - 20
+y  = rect.bottom() - window.height() - 20
 window.move(x, y)
 
 window.show()
-sys.exit(app.exec())
+fetch_data()
+app.exec()
