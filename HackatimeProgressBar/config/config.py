@@ -8,9 +8,7 @@ default_config = """
  "hackatime_token": "00000000-0000-0000-0000-000000000000",
  "username": "jan",
  "daily_goal": 5,
- "goal": "no goal :("
- "auto_start": false,
- "location": "left-bottom"
+ "goal": "no goal :(, Set one in config"
 }
 """
 
@@ -32,5 +30,8 @@ class Config:
 
     def set(self, key, value):
         if os.path.exists(CONFIG_PATH):
-            with open(CONFIG_PATH, "w") as f:
-                f.write(json.dumps({key: value}))
+            with open(CONFIG_PATH, "r") as f:
+                prev = json.load(f)
+                prev[key] = value
+                with open(CONFIG_PATH, "w") as f1:
+                    json.dump(prev, f1)
