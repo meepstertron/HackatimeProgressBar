@@ -74,7 +74,7 @@ def run(parent=None):
         cfg.set("username", username.text())
         cfg.set("daily_goal", hrs_per_day.text())
 
-        os.execv(sys.executable, [sys.executable] + sys.argv)
+        os.execvp("hackatimeprogressbar", ["hackatimeprogressbar"])
 
 
     cancel_button.clicked.connect(cancel)

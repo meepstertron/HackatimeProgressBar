@@ -1,0 +1,5 @@
+include README.md
+include hackatimeprogressbar/requirements.txt
+include hackatimeprogressbar/motivational-texts.txt
+include hackatimeprogressbar/not-so-motivational-texts.txt
+recursive-include hackatimeprogressbar *.py

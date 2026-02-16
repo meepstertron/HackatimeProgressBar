@@ -33,7 +33,7 @@ def main():
     window.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
     def open_config_window():
-        global config_window
+        nonlocal config_window
         if config_window is None or not config_window.isVisible():
             config_window = gui_setup.run()
         else:

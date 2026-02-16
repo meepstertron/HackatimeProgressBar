@@ -5,6 +5,8 @@ Works on windows and linux (might work on mac?)
 
 It is fully configurable, set your own goal and title. 
 
+PYPI: https://pypi.org/project/hackatimeprogressbar/
+
 ## Config
 Default Config:
 ```json
@@ -30,7 +32,16 @@ and run with
 hackatimeprogressbar
 ```
 
+to configure right click the widget and a menu should pop up:
+
+![img_2.png](img_2.png)
+
+once you submit, the app should reboot, if not (ehhhhh) try opening it again.
+make sure windows defender isnt guarding your folders like a watchdog and yeah enjoy!
 
 ## Images
 ![img.png](img.png)
 ![img_1.png](img_1.png)
+
+## Contact
+For more questions or just a chat reach out to me at jan.koch@hexagonical.ch!
